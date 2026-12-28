@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizza Mario — بيتزا وفطير وكريب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="badge-logo">بيتزا<br>فطير • كريب</div>
+      <span class="brand-text">Mario</span>
+    </div>
+    <div class="top-actions">
+      <button id="open-admin-btn" type="button" class="icon-btn" title="لوحة الأدمن">⚙️</button>
+      <button id="open-cart-btn" type="button" class="icon-btn cart-btn" title="السلة">
+        🛒 <span id="cart-count-top">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="pill">★ الطعم الإيطالي الأصلي</span>
+      <h1>دوق طعم <span class="accent-red">السعادة</span> الحقيقي!</h1>
+      <p>أجود أنواع الجبن، مكونات طازجة، وعجينة هشة بتدوب في البق. اطلب دلوقتي واستمتع بأقوى منيو بيتزا وكريب وأسرع دليفري في أشمون، محافظة المنوفية.</p>
+      <div class="hero-cta">
+        <a href="#menu-section" class="btn-red">🍽️ اطلب الآن</a>
+        <a href="#footer-contact" class="btn-dark">📞 تواصل معنا</a>
+      </div>
+      <div class="hero-visual">
+        <span class="tag-float tag-top">⚡ أسرع دليفري</span>
+        <img
+          src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80"
+          alt="بيتزا ماريو"
+          class="hero-pizza"
+        />
+        <span class="tag-float tag-bottom">🔥 طعم لا يقاوم</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="menu-section" class="sticky-controls">
+    <div class="search-box">
+      <span>🔍</span>
+      <input id="search-input" type="search" placeholder="ابحث عن بيتزا، كريب، رانش، مارجريتا..." />
+    </div>
+    <div id="category-tabs" class="cat-tabs"></div>
+  </div>
+
+  <main class="container">
+    <section class="deals-card">
+      <span class="deals-pill">عروض حصرية ومفاجآت Mario</span>
+      <h2>العروض والـ <span class="gold-text">Giveaway</span></h2>
+      <p class="deals-sub">اطلب أقوى العروض بسعر خاص أو اشترك في السحوبات المجانية فوراً.</p>
+
+      <div class="deal-box">
+        <div class="deal-head">
+          <h3>العروض الحالية</h3>
+          <span class="price-pill" id="deal-price">299 ج.م</span>
+        </div>
+        <div class="deal-item">
+          <strong id="deal-title">عرض الصحاب</strong>
+          <p id="deal-desc">2 بيتزا حجم M + كريب بانيه + صوصات</p>
+          <button id="add-deal-btn" type="button" class="btn-red full">أضف العرض للسلة</button>
+        </div>
+      </div>
+
+      <div class="giveaway-box">
+        <div class="giveaway-top">
+          <span>🎁 مسابقات وجوائز Giveaway</span>
+          <span class="participants" id="giveaway-count">14 مشترك</span>
+        </div>
+        <div class="giveaway-body">
+          <div>
+            <strong>بيتزا تشيكن رانش L مجانية</strong>
+            <p>اشترك وسجّل رقمك للدخول في سحب أشمون الأسبوعي</p>
+          </div>
+          <form id="giveaway-form" class="giveaway-form">
+            <input type="tel" id="giveaway-phone" placeholder="رقم الموبايل" required />
+            <button type="submit" class="btn-gold">اشتراك</button>
+          </form>
+        </div>
+        <p id="giveaway-msg" class="mini-msg"></p>
+      </div>
+    </section>
+
+    <div id="sections-container"></div>
+  </main>
+
+  <footer id="footer-contact" class="footer">
+    <div class="footer-card">
+      <h3>Mario</h3>
+      <p>أجود أنواع الجبن، مكونات طازجة، وأسرع دليفري في أشمون - محافظة المنوفية</p>
+      <div class="social-row">
+        <a id="map-link" href="#" target="_blank" rel="noopener" aria-label="الموقع">📍</a>
+        <a id="fb-link" href="#" target="_blank" rel="noopener" aria-label="فيسبوك">f</a>
+        <a id="wa-link" href="#" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
+        <a id="tel-link" href="#" aria-label="اتصال">📞</a>
+      </div>
+      <small>© 2026 مطعم Mario - جميع الحقوق محفوظة</small>
+    </div>
+  </footer>
+
+  <!-- أزرار عائمة -->
+  <button id="floating-cart-btn" type="button" class="float-btn float-cart" title="السلة">
+    🛒 <span id="cart-count-float">0</span>
+  </button>
+  <a id="float-fb" href="#" target="_blank" rel="noopener" class="float-btn float-fb" title="فيسبوك">f</a>
+  <a id="float-map" href="#" target="_blank" rel="noopener" class="float-btn float-map" title="الموقع على الخريطة">📍</a>
+  <a id="float-wa" href="#" target="_blank" rel="noopener" class="float-btn float-wa" title="واتساب">💬</a>
+
+  <!-- درج السلة -->
+  <div id="cart-drawer" class="drawer hidden">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3>سلة الطلبات</h3>
+        <button type="button" class="close-x" data-close="cart-drawer">✕</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="drawer-foot">
+        <div class="total-row">
+          <span>الإجمالي</span>
+          <strong id="cart-total">0 ج.م</strong>
+        </div>
+        <form id="order-form" class="order-form">
+          <input type="text" id="cust-name" placeholder="الاسم" required />
+          <input type="tel" id="cust-phone" placeholder="رقم الموبايل" required />
+          <input type="text" id="cust-address" placeholder="العنوان في أشمون" required />
+          <button type="submit" class="btn-red full">إرسال الطلب على واتساب</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- دخول الأدمن -->
+  <div id="admin-login-modal" class="drawer hidden">
+    <div class="modal-box">
+      <div class="drawer-head">
+        <h3>دخول الأدمن</h3>
+        <button type="button" class="close-x" data-close="admin-login-modal">✕</button>
+      </div>
+      <form id="admin-login-form" class="order-form">
+        <input id="admin-pass" type="password" placeholder="أدخل كلمة مرور الأدمن" required />
+        <button type="submit" class="btn-gold">دخول</button>
+      </form>
+      <p id="login-err" class="err-txt"></p>
+    </div>
+  </div>
+
+  <!-- لوحة الأدمن -->
+  <div id="admin-modal" class="drawer hidden">
+    <div class="modal-box wide">
+      <div class="drawer-head">
+        <h3>لوحة تحكم Pizza Mario</h3>
+        <button type="button" class="close-x" data-close="admin-modal">✕</button>
+      </div>
+      <form id="admin-item-form" class="admin-form">
+        <input type="text" id="item-name" placeholder="اسم الصنف" required />
+        <select id="item-section">
+          <option value="crepe">قسم الكريب (Mario Crepe)</option>
+          <option value="eastern">البيتزا الشرقي (Eastern Pizza)</option>
+          <option value="chicken-it">قسم الفراخ (إيطالي)</option>
+          <option value="cheese-it">قسم الجبن (إيطالي)</option>
+        </select>
+
+        <label class="upload-box full">
+          <span>📷 اختر صورة للصنف من الجهاز (إجباري أو حسب رغبتك)</span>
+          <input type="file" id="item-img-file" accept="image/*" required />
+        </label>
+
+        <div id="item-preview-wrap" class="preview-wrap full hidden">
+          <img id="item-img-preview" alt="معاينة الصورة" />
+        </div>
+
+        <input type="text" id="item-desc" placeholder="المكونات / الوصف" required class="full" />
+        <input type="number" id="item-price-single" placeholder="سعر واحد (للكريب)" />
+        <input type="number" id="item-s" placeholder="سعر S" />
+        <input type="number" id="item-m" placeholder="سعر M" />
+        <input type="number" id="item-l" placeholder="سعر L" />
+        <button type="submit" class="btn-gold full">إضافة الصنف للمنيو</button>
+      </form>
+      <div id="admin-items-list" class="admin-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

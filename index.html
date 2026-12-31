@@ -13,7 +13,7 @@
   <header class="topbar">
     <div class="brand-wrap">
       <div class="badge-logo">بيتزا<br>فطير • كريب</div>
-      <span class="brand-text">Mario</span>
+      <span class="brand-text">Pizza Mario</span>
     </div>
     <div class="top-actions">
       <button id="open-admin-btn" type="button" class="icon-btn" title="لوحة الأدمن">⚙️</button>
@@ -27,7 +27,7 @@
     <div class="hero-inner">
       <span class="pill">★ الطعم الإيطالي الأصلي</span>
       <h1>دوق طعم <span class="accent-red">السعادة</span> الحقيقي!</h1>
-      <p>أجود أنواع الجبن، مكونات طازجة، وعجينة هشة بتدوب في البق. اطلب دلوقتي واستمتع بأقوى منيو بيتزا وكريب وأسرع دليفري في أشمون، محافظة المنوفية.</p>
+      <p>أجود أنواع الجبن، مكونات طازجة، وعجينة هشة بتدوب في البق. اطلب دلوقتي واستمتع بأقوى منيو بيتزا وكريب وفطير في أشمون والمنوفية.</p>
       <div class="hero-cta">
         <a href="#menu-section" class="btn-red">🍽️ اطلب الآن</a>
         <a href="#footer-contact" class="btn-dark">📞 تواصل معنا</a>
@@ -47,7 +47,7 @@
   <div id="menu-section" class="sticky-controls">
     <div class="search-box">
       <span>🔍</span>
-      <input id="search-input" type="search" placeholder="ابحث عن بيتزا، كريب، رانش، مارجريتا..." />
+      <input id="search-input" type="search" placeholder="ابحث عن بيتزا، كريب، فطير، وتش، مشروبات..." />
     </div>
     <div id="category-tabs" class="cat-tabs"></div>
   </div>
@@ -78,7 +78,7 @@
         <div class="giveaway-body">
           <div>
             <strong>بيتزا تشيكن رانش L مجانية</strong>
-            <p>اشترك وسجّل رقمك للدخول في سحب أشمون الأسبوعي</p>
+            <p>اشترك وسجّل رقمك للدخول في السحب الأسبوعي</p>
           </div>
           <form id="giveaway-form" class="giveaway-form">
             <input type="tel" id="giveaway-phone" placeholder="رقم الموبايل" required />
@@ -94,15 +94,21 @@
 
   <footer id="footer-contact" class="footer">
     <div class="footer-card">
-      <h3>Mario</h3>
-      <p>أجود أنواع الجبن، مكونات طازجة، وأسرع دليفري في أشمون - محافظة المنوفية</p>
+      <h3>Pizza Mario</h3>
+      <p>نحن نصنع البيتزا بحب وشغف.. اكتشف الطعم الإيطالي والشرقي الأصلي مع كل قرمشة. بنكبر بيكم دايماً!</p>
       <div class="social-row">
         <a id="map-link" href="#" target="_blank" rel="noopener" aria-label="الموقع">📍</a>
         <a id="fb-link" href="#" target="_blank" rel="noopener" aria-label="فيسبوك">f</a>
         <a id="wa-link" href="#" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
         <a id="tel-link" href="#" aria-label="اتصال">📞</a>
       </div>
-      <small>© 2026 مطعم Mario - جميع الحقوق محفوظة</small>
+      <div class="footer-links">
+        <a href="#menu-section">الأكثر مبيعاً 🔥</a>
+        <a href="#menu-section" data-jump-tab="pizza-it">منيو البيتزا</a>
+        <a href="#menu-section" data-jump-tab="crepe-savory">منيو الكريب</a>
+        <a href="#menu-section" data-jump-tab="pie-savory">منيو الفطير</a>
+      </div>
+      <small>جميع الحقوق محفوظة © 2026 مطعم بيتزا ماريو — تصميم وتطوير أحمد النحاس</small>
     </div>
   </footer>
 
@@ -130,7 +136,7 @@
         <form id="order-form" class="order-form">
           <input type="text" id="cust-name" placeholder="الاسم" required />
           <input type="tel" id="cust-phone" placeholder="رقم الموبايل" required />
-          <input type="text" id="cust-address" placeholder="العنوان في أشمون" required />
+          <input type="text" id="cust-address" placeholder="العنوان بالتفصيل" required />
           <button type="submit" class="btn-red full">إرسال الطلب على واتساب</button>
         </form>
       </div>
@@ -152,25 +158,24 @@
     </div>
   </div>
 
-  <!-- لوحة الأدمن -->
+  <!-- لوحة الأدمن (إضافة + تعديل + حذف + تصدير للنشر) -->
   <div id="admin-modal" class="drawer hidden">
     <div class="modal-box wide">
       <div class="drawer-head">
-        <h3>لوحة تحكم Pizza Mario</h3>
+        <h3 id="admin-form-title">إضافة صنف جديد — Pizza Mario</h3>
         <button type="button" class="close-x" data-close="admin-modal">✕</button>
       </div>
+
       <form id="admin-item-form" class="admin-form">
+        <input type="hidden" id="edit-section-id" />
+        <input type="hidden" id="edit-item-id" />
+
         <input type="text" id="item-name" placeholder="اسم الصنف" required />
-        <select id="item-section">
-          <option value="crepe">قسم الكريب (Mario Crepe)</option>
-          <option value="eastern">البيتزا الشرقي (Eastern Pizza)</option>
-          <option value="chicken-it">قسم الفراخ (إيطالي)</option>
-          <option value="cheese-it">قسم الجبن (إيطالي)</option>
-        </select>
+        <select id="item-section"></select>
 
         <label class="upload-box full">
-          <span>📷 اختر صورة للصنف من الجهاز (إجباري أو حسب رغبتك)</span>
-          <input type="file" id="item-img-file" accept="image/*" required />
+          <span>📷 اختر صورة للصنف من الجهاز (أو اتركها كما هي عند التعديل)</span>
+          <input type="file" id="item-img-file" accept="image/*" />
         </label>
 
         <div id="item-preview-wrap" class="preview-wrap full hidden">
@@ -178,16 +183,25 @@
         </div>
 
         <input type="text" id="item-desc" placeholder="المكونات / الوصف" required class="full" />
-        <input type="number" id="item-price-single" placeholder="سعر واحد (للكريب)" />
-        <input type="number" id="item-s" placeholder="سعر S" />
-        <input type="number" id="item-m" placeholder="سعر M" />
-        <input type="number" id="item-l" placeholder="سعر L" />
-        <button type="submit" class="btn-gold full">إضافة الصنف للمنيو</button>
+
+        <input type="number" id="item-price-single" placeholder="سعر واحد (كريب / وتش / مشروبات)" min="0" />
+        <input type="number" id="item-s" placeholder="سعر S (للبيتزا الإيطالي)" min="0" />
+        <input type="number" id="item-m" placeholder="سعر M" min="0" />
+        <input type="number" id="item-l" placeholder="سعر L" min="0" />
+
+        <button type="submit" id="admin-submit-btn" class="btn-gold full">إضافة الصنف للمنيو</button>
+        <button type="button" id="cancel-edit-btn" class="btn-dark full hidden">إلغاء التعديل</button>
+        <button type="button" id="export-menu-btn" class="btn-red full">⬇️ تحميل menu-data.js للنشر على GitHub</button>
       </form>
+
+      <div class="admin-search-wrap">
+        <input type="search" id="admin-search" placeholder="ابحث داخل الأصناف للتعديل أو الحذف..." />
+      </div>
       <div id="admin-items-list" class="admin-list"></div>
     </div>
   </div>
 
+  <script src="menu-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,1 @@
+window.PIZZA_MARIO_MENU = null;
